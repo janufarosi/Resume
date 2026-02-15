@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>resume </title>
+    <link rel="stylesheet" href="CSS/resume.css">
+</head>
+<body>
+    <div class="container">
+
+    <!-- Form Section -->
+    <div class="form-section">
+        <h2>Enter Details</h2>
+
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="text" id="email" placeholder="Email">
+        <input type="text" id="phone" placeholder="Phone">
+        <textarea id="education" placeholder="Education"></textarea>
+        <textarea id="skills" placeholder="Skills"></textarea>
+        <textarea id="experience" placeholder="Experience"></textarea>
+        <br>
+
+        <button onclick="generateResume()">Generate Resume</button>
+        <button onclick="downloadPDF()">Download as PDF</button>
+    </div>
+
+    
+    <div class="preview-section" id="resumePreview">
+        <h2 id="previewName">Your Name</h2>
+        <p><strong>Email:</strong> <span id="previewEmail"></span></p>
+        <p><strong>Phone:</strong> <span id="previewPhone"></span></p>
+        <h3>Education :</h3>
+        <p id="previewEducation"></p>
+        <h3>Skills :</h3>
+        <p id="previewSkills"></p>
+
+        <h3>Experience:</h3>
+        <p id="previewExperience"></p>
+
+        
+    </div>
+
+</div>
+
+<script>
+    function generateResume() {
+        document.getElementById("previewName").innerText =
+            document.getElementById("name").value;
+
+        document.getElementById("previewEmail").innerText =
+            document.getElementById("email").value;
+
+        document.getElementById("previewPhone").innerText =
+            document.getElementById("phone").value;
+
+        document.getElementById("previewSkills").innerText =
+            document.getElementById("skills").value;
+
+        document.getElementById("previewExperience").innerText =
+            document.getElementById("experience").value;
+
+        document.getElementById("previewEducation").innerText =
+            document.getElementById("education").value;
+    }
+
+    function downloadPDF() {
+        window.print();  
+    }
+</script>
+
+</body>
+</html>
